@@ -1,0 +1,13 @@
+3.11.1 Darwin arm64 3.39.4
+Initial service with a fresh SQLite connection for each request
+operation                            n median µs    p95 µs    ops/s
+files allocated file bytes 40972288
+sqlite allocated file bytes 585728
+sqlite direct get                 1000       4.8       6.5 191276.2
+files direct get                  1000      16.8      25.2  52215.8
+sqlite direct set                   40   12655.0   12999.2     80.1
+files direct set                    40    8547.2    9682.8    114.4
+sqlite socket get x8               600    3610.2    4796.8   2169.7
+sqlite socket 90/10 x8             400     209.0   13119.9    574.8
+files socket get x8                600    2082.2    3166.1   3628.2
+files socket 90/10 x8              400     137.4   63605.9   1191.9

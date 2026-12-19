@@ -1,0 +1,7 @@
+SQLite 3.55.0
+delete committed trials 3 second committed 0 second acknowledged 0 Storage reopen ms [1.92, 0.34, 0.31]
+delete dirty trials 3 second committed 0 second acknowledged 0 Storage reopen ms [2.09, 0.57, 0.45]
+delete race trials 12 second committed 4 second acknowledged 4 Storage reopen ms [0.46, 0.44, 0.5, 0.53, 0.36, 0.38, 0.56, 0.49, 0.47, 0.49, 0.35, 0.35]
+wal committed trials 3 second committed 0 second acknowledged 0 Storage reopen ms [0.44, 0.5, 0.44]
+wal dirty trials 3 second committed 0 second acknowledged 0 Storage reopen ms [0.53, 0.54, 0.54]
+wal race trials 12 second committed 12 second acknowledged 7 Storage reopen ms [0.58, 0.54, 0.56, 0.65, 0.69, 0.67, 0.55, 0.53, 0.56, 0.57, 0.54, 0.63]

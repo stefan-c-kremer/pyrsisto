@@ -1,0 +1,7 @@
+3.11.1 Darwin arm64 3.39.4
+operation                             n   median ms      p95 ms
+first call including startup          1      21.250      21.250
+socket field read                   300       0.064       0.093
+worker read via saved method        300       0.156       0.189
+worker read via full path           300       0.323       0.364
+worker increment and commit          40      13.749      16.031

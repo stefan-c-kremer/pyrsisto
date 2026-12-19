@@ -1,0 +1,4 @@
+APSW 3.55.0.0 SQLite 3.55.0
+delete 3 264 images {'ok': 264} {'flushed': 93, 'visible': 93, 'prefix': 78}
+wal 3 135 images {'ok': 135} {'flushed': 49, 'visible': 49, 'prefix': 37}
+wal 1 129 images {'ok': 116, 'lost': 13} {'flushed': 46, 'visible': 46, 'prefix': 37}

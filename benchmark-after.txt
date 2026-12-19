@@ -1,0 +1,8 @@
+3.11.1 Darwin arm64 3.39.4
+operation                          n   median µs      p95 µs
+journal, sync, fullfsync ['delete', 3, 1]
+read key, 100 keys               500         4.8         5.1
+commit key, 100 keys              40     12926.8     14299.7
+read key, 10000 keys             500         4.9         5.6
+commit key, 10000 keys            40     12869.9     13754.0
+commit 100 keys, 10000 keys       30     14067.0     15991.6

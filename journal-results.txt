@@ -1,0 +1,40 @@
+3.11.1 Darwin arm64 3.39.4
+operation                C     n    p50 ms    p95 ms      req/s
+{'journal_mode': 'delete', 'synchronous': 3, 'fullfsync': 1, 'wal_autocheckpoint': 1000}
+warmup                   8    80     3.162    23.616     1528.6
+nested read              1   800     0.304     0.374     3217.8
+nested increment         1   120    15.629    17.565       64.2
+nested 90R/10W           1  1600     0.444    13.381      576.1  read p95 0.614 ms  write p95 14.609 ms
+nested read              8   800     3.138     3.838     2512.7
+nested increment         8   120   126.758   131.222       65.2
+nested 90R/10W           8  1600     0.530    29.165      541.9  read p95 7.105 ms  write p95 30.105 ms
+reopened, verified 560 increments and integrity
+{'journal_mode': 'wal', 'synchronous': 3, 'fullfsync': 1, 'wal_autocheckpoint': 1000}
+warmup                   8    80     3.465    37.214     1126.6
+nested read              1   800     0.328     0.395     2987.0
+nested increment         1   120     5.122     7.485      183.3
+nested 90R/10W           1  1600     0.318     4.427     1341.2  read p95 0.434 ms  write p95 5.196 ms
+nested read              8   800     3.064     3.552     2594.7
+nested increment         8   120    35.046    39.031      221.9
+nested 90R/10W           8  1600     0.296    36.900     2014.0  read p95 0.643 ms  write p95 37.315 ms
+final checkpoint ms 8.163 (0, 0, 0)
+reopened, verified 560 increments and integrity
+{'journal_mode': 'wal', 'synchronous': 3, 'fullfsync': 1, 'wal_autocheckpoint': 1000}
+warmup                   8    80     3.377    26.822     1319.7
+nested read              1   800     0.291     0.409     3269.2
+nested increment         1   120     5.781     6.998      173.7
+nested 90R/10W           1  1600     0.344     4.698     1256.0  read p95 0.464 ms  write p95 5.448 ms
+nested read              8   800     3.089     3.801     2545.9
+nested increment         8   120    45.777    57.986      174.7
+nested 90R/10W           8  1600     0.293    36.338     1970.6  read p95 1.055 ms  write p95 37.246 ms
+final checkpoint ms 8.236 (0, 0, 0)
+reopened, verified 560 increments and integrity
+{'journal_mode': 'delete', 'synchronous': 3, 'fullfsync': 1, 'wal_autocheckpoint': 1000}
+warmup                   8    80     3.119    22.674     1550.3
+nested read              1   800     0.330     0.373     3037.5
+nested increment         1   120    16.032    17.858       63.3
+nested 90R/10W           1  1600     0.472    13.545      556.5  read p95 0.672 ms  write p95 14.885 ms
+nested read              8   800     3.185     3.961     2467.8
+nested increment         8   120   114.551   133.717       67.3
+nested 90R/10W           8  1600     0.637    67.149      517.7  read p95 87.439 ms  write p95 46.265 ms
+reopened, verified 560 increments and integrity

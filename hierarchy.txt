@@ -1,0 +1,9 @@
+operation                            n median µs    p95 µs    ops/s
+current depth 0                   2000       4.8       5.5 199356.3
+indexed join depth 0              2000       4.2       5.1 224827.5
+current depth 1                   2000       9.6      10.4 101316.5
+indexed join depth 1              2000       4.4       5.5 214961.3
+current depth 3                   2000      19.9      53.4  41810.1
+indexed join depth 3              2000       5.3       5.7 178069.3
+current depth 8                   2000      44.4      50.9  21567.2
+indexed join depth 8              2000       7.1       8.1 135113.8

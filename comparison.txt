@@ -1,0 +1,20 @@
+3.11.1 Darwin arm64 3.39.4
+operation                            n median µs    p95 µs    ops/s
+files allocated file bytes 41394176
+sqlite allocated file bytes 655360
+sqlite direct get                 1000       4.5       6.0 198662.3
+files direct get                  1000      16.6      23.9  55466.7
+sqlite nested get                 1000      19.1      21.6  50985.0
+files nested get                  1000      15.6      19.8  60313.2
+sqlite resolved get               1000       4.3       5.0 220171.4
+files resolved get                1000      14.6      17.2  65752.2
+sqlite direct set                   40   12766.2   13805.3     77.7
+files direct set                    40    9488.5   10340.7    108.6
+sqlite socket get x8               600    1591.1    2458.5   4711.7
+sqlite socket 90/10 x8             400     200.5   15681.0    592.3
+sqlite nested get x8               600    3255.2    4753.9   2344.0
+sqlite nested 90/10 x8             400     248.8   30186.0    584.7
+files socket get x8                600    1943.2    2850.5   3923.8
+files socket 90/10 x8              400     141.2   65565.9   1187.5
+files nested get x8                600    2796.0    3902.6   2698.6
+files nested 90/10 x8              400     192.4   63249.0   1181.3

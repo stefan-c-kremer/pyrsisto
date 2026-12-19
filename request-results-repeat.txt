@@ -1,0 +1,58 @@
+3.11.1 Darwin arm64 3.39.4
+{'journal_mode': 'delete', 'synchronous': 3, 'fullfsync': 1}
+
+workers=2
+operation                C     n    p50 ms    p95 ms      req/s
+first worker call        1     1    22.092    22.092       45.3
+full path nested         1   800     0.463     0.549     2110.7
+worker 0 reads           1   800     0.155     0.186     6283.5
+socket increment         1   100    14.880    18.574       66.4
+worker increment         1   100    15.551    17.655       64.3
+nested increment         1   100    14.915    17.395       65.8
+worker 10 increments     1   100    16.080    17.586       62.0
+batch 10 increments      1   100    15.633    16.932       64.4
+socket field             1  1600     0.084     0.198    10189.3
+worker read              1  1600     0.200     0.285     4736.9
+worker 10 reads          1   800     0.438     0.502     2257.8
+batch 10 reads           1   800     0.207     0.239     4762.1
+nested read              1  1600     0.301     0.344     3301.4
+5ms wait + read          1   160     7.456     8.331      136.2
+nested 90R/10W           1   800     0.491    13.760      540.1  read p95 0.829 ms  write p95 15.655 ms
+socket field             4  1600     0.723     1.063     5396.1
+worker read              4  1600     1.199     1.644     3269.3
+worker 10 reads          4   800     2.197     2.541     1798.4
+batch 10 reads           4   800     2.782     3.643     1423.5
+nested read              4  1600     1.560     1.910     2544.2
+5ms wait + read          4   160    13.048    14.307      302.6
+nested 90R/10W           4   800     0.560    14.697      507.7  read p95 3.162 ms  write p95 30.795 ms
+nested increment         4   120    64.062    68.973       62.9
+socket field             8  1600     2.341     3.737     3289.4
+worker read              8  1600     2.778     4.106     2814.5
+worker 10 reads          8   800     4.350     4.782     1824.6
+batch 10 reads           8   800    13.206    15.662      605.9
+nested read              8  1600     3.081     4.006     2539.5
+5ms wait + read          8   160    25.953    27.582      302.8
+nested 90R/10W           8   800     0.564    31.568      524.6  read p95 41.779 ms  write p95 30.124 ms
+nested increment         8   120   128.057   228.040       59.6
+
+workers=1
+operation                C     n    p50 ms    p95 ms      req/s
+first worker call        1     1    32.906    32.906       30.4
+nested read              1  1600     0.298     0.348     3321.2
+5ms wait + read          1   160     7.546     8.190      136.2
+nested read              4  1600     1.301     1.555     2954.1
+5ms wait + read          4   160    26.783    28.322      149.6
+nested read              8  1600     2.534     3.086     3029.6
+5ms wait + read          8   160    52.927    55.477      151.1
+nested 90R/10W           8   800     0.554    23.525      575.3  read p95 22.248 ms  write p95 28.910 ms
+
+workers=4
+operation                C     n    p50 ms    p95 ms      req/s
+first worker call        1     1    27.235    27.235       36.7
+nested read              1  1600     0.324     0.392     3022.2
+5ms wait + read          1   160     7.270     8.125      139.1
+nested read              4  1600     1.810     2.424     2129.2
+5ms wait + read          4   160     6.688     7.803      584.2
+nested read              8  1600     5.405     7.066     1462.1
+5ms wait + read          8   160    12.820    13.536      623.7
+nested 90R/10W           8   800     0.535    28.729      517.7  read p95 24.436 ms  write p95 29.031 ms
