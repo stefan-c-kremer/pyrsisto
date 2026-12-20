@@ -14,6 +14,8 @@ Pyrsisto (pronounced “persist-oh”) makes it easy to transform your existing 
 
 Pyrsisto is a working prototype under active use and development.
 
+**Design principle.** Match Python semantics wherever possible. Let Python resolve behaviour such as inheritance and method binding. When persistence, transactions or access controls require a difference, document the reason and test the observable behaviour against an ordinary Python example, including after reopening the database.
+
 It requires Python 3.11+ and uses the standard library. Run from this folder to use the local source, or install the package with `python3 -m pip install .`. Direct `Storage` use needs no server. Licensed under [Apache-2.0](LICENSE).
 
 ```python
@@ -31,6 +33,8 @@ with pyrsisto as po:
 with pyrsisto as po:
     print(po.people["ada"].name)
 ```
+
+[Persistent classes](CLASSES.md) let local programs store and edit shared Python behaviour directly in an image.
 
 Set `pyrsisto.sqlfile` once when your program starts. Each `with pyrsisto` block opens a fresh connection and closes it on exit. Use `Storage()` for a disposable in-memory database. Run `python3 -B -m unittest discover -s tests -v` here to verify the prototype.
 

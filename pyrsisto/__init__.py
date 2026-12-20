@@ -562,7 +562,11 @@ class Storage(_Object):
         # Aliases should return the same live Python handle within this store.
         node = self._nodes.get(node_id)
         if node is None:
-            if kind.startswith("instance:"):
+            if kind in ("class", "member"):
+                if self._pooled or self._actor is not None:
+                    raise PermissionError("Persistent classes require local access")
+                node = classes.restore(self, kind, node_id)
+            elif kind.startswith("instance:"):
                 proxy = self._registry.proxy(kind[9:], _Instance)
                 node = object.__new__(proxy)
                 _Node.__init__(node, self, node_id)
@@ -574,6 +578,18 @@ class Storage(_Object):
     def Method(self, function):
         """Declare trusted source for assignment to an object or mapping field."""
         return declare(self, function)
+
+    def Class(self, name, base=None, *additional_bases):
+        """Create a persistent Python class with ordered persistent bases."""
+        if self._pooled or self._actor is not None:
+            raise PermissionError("Persistent classes require local access")
+        if additional_bases:
+            bases = (base, *additional_bases)
+        elif isinstance(base, tuple):
+            bases = base
+        else:
+            bases = () if base is None else (base,)
+        return classes.create(self, name, bases)
 
     def Object(self):
         return self._new("object")
@@ -663,6 +679,9 @@ class Storage(_Object):
             state = self._registry.codecs[codec][0](value)
             return {"codec": codec, "state": values.encode(state)}
         value = self._copy_native(value)
+        is_class = isinstance(value, classes.PersistentClass)
+        if is_class:
+            value = value._record
         if isinstance(value, _Node):
             if value._store is not self:
                 raise ValueError("References must use the same open store")
@@ -670,7 +689,11 @@ class Storage(_Object):
                 "SELECT 1 FROM pyrsist_nodes WHERE id=?", (value._id,)
             ).fetchone():
                 raise ValueError("Cannot link a deleted or rolled-back node")
-            if isinstance(value, _Instance):
+            if is_class:
+                kind = "class"
+            elif isinstance(value, classes.Member):
+                kind = "member"
+            elif isinstance(value, _Instance):
                 kind = "instance:" + value._registered_name
             else:
                 kind = "object" if value is self else _KINDS[type(value)]
@@ -695,6 +718,9 @@ class Storage(_Object):
 
     def __exit__(self, *exc):
         self.close()
+
+
+from . import classes
 
 
 _module_stores = ContextVar("pyrsisto_module_stores", default=())

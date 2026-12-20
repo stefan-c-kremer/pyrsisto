@@ -33,6 +33,7 @@ A weak cache preserves the identity of live handles within one open connection. 
 | object() | A persistent identity sentinel |
 | date, time, datetime, timedelta, timezone, ZoneInfo | Temporal values with fixed offsets or named zones. Named zones require a compatible local time-zone database |
 | Decimal, Fraction, UUID, Path, PurePosixPath, PureWindowsPath | Typed snapshots |
+| [Persistent class or instance](CLASSES.md) | Class definition and instance state stored in the same database |
 | Registered plain class instance | A persistent subclass whose fields are stored individually. Its methods come from the registered application class |
 | Explicit `db.Method(...)` declaration | [Stored source bound to its receiver](METHODS.md) |
 | Registered class or function | A symbolic binding to trusted application code |

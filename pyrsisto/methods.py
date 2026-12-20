@@ -71,12 +71,22 @@ class BoundMethod:
     __self__: object
     key: str
     source: str
+    _defined_on: type | None = None
+
+    def for_class(self, cls, instance):
+        return BoundMethod(self._store, instance, self.key, self.source, cls)
+
+    @property
+    def _owner_id(self):
+        if self._defined_on is not None:
+            return self._defined_on._record._id
+        return self.__self__._id
 
     @property
     def digest(self):
         # Pin code to its persistent receiver and field. A copied source string
         # in a different location does not inherit permission to run.
-        data = json.dumps(["pyrsist.method.v1", self.__self__._id, self.key, self.source],
+        data = json.dumps(["pyrsist.method.v1", self._owner_id, self.key, self.source],
                           ensure_ascii=True, separators=(",", ":"))
         return hashlib.sha256(data.encode("ascii")).hexdigest()
 
@@ -85,6 +95,10 @@ class BoundMethod:
         return _definition(self.source)
 
     def __call__(self, *args, **kwargs):
+        if self._defined_on is not None and self.__self__ is None:
+            if not args or not isinstance(args[0], self._defined_on):
+                raise TypeError("Expected an instance of the defining class")
+            return self.for_class(self._defined_on, args[0])(*args[1:], **kwargs)
         store = self._store
         revision = self.digest
         if revision not in store._trusted_methods:
@@ -94,10 +108,14 @@ class BoundMethod:
         with context:
             row = store._db.execute(
                 "SELECT value FROM entries WHERE node=? AND key=?",
-                (self.__self__._id, self.key),
+                (self._owner_id, self.key),
             ).fetchone()
             if row is None or json.loads(row[0]) != {"method": self.source}:
                 raise StaleMethodError("Stored method has been replaced or deleted")
+            if self._defined_on is not None and not store._db.execute(
+                    "SELECT 1 FROM pyrsist_nodes WHERE id=?", (self.__self__._id,)
+            ).fetchone():
+                raise StaleMethodError("Stored instance has been deleted")
             return self._invoke(*args, **kwargs)
 
     def _invoke(self, *args, **kwargs):
@@ -106,15 +124,29 @@ class BoundMethod:
         revision = self.digest
         if revision not in store._trusted_methods and revision not in store._trusted_hooks:
             raise UntrustedMethodError("Unapproved stored code")
-        code = store._method_code.get(revision)
+        cache_key = (revision, self._defined_on is not None)
+        code = store._method_code.get(cache_key)
         if code is None:
             name = _definition(self.source)
             filename = f"<Pyrsisto {name} {revision[:12]}>"
-            code = (name, compile(self.source, filename, "exec", dont_inherit=True))
-            store._method_code[revision] = code
+            source = self.source
+            if self._defined_on is not None:
+                # Give zero-argument super() the same closure cell as a method
+                # defined in a class body, without running a class constructor.
+                # Insert the function as an AST node to preserve multiline
+                # string literals and the stored source's line numbers.
+                wrapper = ast.parse(f"def _make_method(__class__): return {name}")
+                wrapper.body[0].body.insert(0, ast.parse(source).body[0])
+                source = wrapper
+                name = "_make_method"
+            code = (name, compile(source, filename, "exec", dont_inherit=True))
+            store._method_code[cache_key] = code
         name, compiled = code
         # This is trusted application code with full process privileges.
         # Use a fresh module scope and fresh defaults on every call.
         namespace = {"__name__": "pyrsist_stored_method"}
         exec(compiled, namespace)
-        return namespace[name](self.__self__, *args, **kwargs)
+        function = namespace[name]
+        if self._defined_on is not None:
+            function = function(self._defined_on)
+        return function(self.__self__, *args, **kwargs)
